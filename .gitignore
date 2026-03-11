@@ -1,6 +1,17 @@
 # =========================
 # JAVA
 # =========================
+backend/.gitattributes
+backend/.mvn/wrapper/maven-wrapper.properties
+backend/local/docker-compose.yml
+backend/mvnw
+backend/mvnw.cmd
+backend/src/main/resources/application.properties
+backend/local/*
+frontend/.agents/*
+frontend/.commands/*
+frontend/tasks/*
+frontend/template/*
 
 # Compiled class files
 *.class
