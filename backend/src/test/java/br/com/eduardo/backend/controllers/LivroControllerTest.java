@@ -20,12 +20,20 @@ import java.util.List;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.resultMvcResultMatchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(LivroController.class)
 class LivroControllerTest {
 
+    public static final String FANTASIA = "Fantasia";
+    public static final String HARRY_POTTER = "Harry Potter";
+    public static final String HARRY_POTTER_UPDATED = "Harry Potter Updated";
+    public static final String ROCCO = "Rocco";
+    public static final String J_K_ROWLING = "J.K. Rowling";
+    public static final String LIVRO_ID = "$.livroId";
+    public static final String TITULO = "$.titulo";
+    public static final String API_LIVRO_URL = "/api/livros/1";
     @Autowired
     private MockMvc mockMvc;
 
@@ -37,11 +45,11 @@ class LivroControllerTest {
 
     @Test
     void testFindAll() throws Exception {
-        AutorResponseDto autor = new AutorResponseDto(1L, "J.K. Rowling");
-        EditoraResponseDto editora = new EditoraResponseDto(1L, "Rocco");
+        AutorResponseDto autor = new AutorResponseDto(1L, J_K_ROWLING);
+        EditoraResponseDto editora = new EditoraResponseDto(1L, ROCCO);
         
-        LivroResponseDto livro1 = new LivroResponseDto(1L, "Harry Potter", autor, editora, "Fantasia", LocalDate.of(1997, 6, 26));
-        LivroResponseDto livro2 = new LivroResponseDto(2L, "Senhor dos Anéis", autor, editora, "Fantasia", LocalDate.of(1954, 7, 29));
+        LivroResponseDto livro1 = new LivroResponseDto(1L, HARRY_POTTER, autor, editora, FANTASIA, LocalDate.of(1997, 6, 26), "");
+        LivroResponseDto livro2 = new LivroResponseDto(2L, "Senhor dos Anéis", autor, editora, FANTASIA, LocalDate.of(1954, 7, 29), "");
         List<LivroResponseDto> livros = Arrays.asList(livro1, livro2);
 
         when(livroService.findAll()).thenReturn(livros);
@@ -49,31 +57,31 @@ class LivroControllerTest {
         mockMvc.perform(get("/api/livros"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].livroId").value(1L))
-                .andExpect(jsonPath("$[0].titulo").value("Harry Potter"))
+                .andExpect(jsonPath("$[0].titulo").value(HARRY_POTTER))
                 .andExpect(jsonPath("$[1].livroId").value(2L))
                 .andExpect(jsonPath("$[1].titulo").value("Senhor dos Anéis"));
     }
 
     @Test
     void testFindById() throws Exception {
-        AutorResponseDto autor = new AutorResponseDto(1L, "J.K. Rowling");
-        EditoraResponseDto editora = new EditoraResponseDto(1L, "Rocco");
-        LivroResponseDto livro = new LivroResponseDto(1L, "Harry Potter", autor, editora, "Fantasia", LocalDate.of(1997, 6, 26));
+        AutorResponseDto autor = new AutorResponseDto(1L, J_K_ROWLING);
+        EditoraResponseDto editora = new EditoraResponseDto(1L, ROCCO);
+        LivroResponseDto livro = new LivroResponseDto(1L, HARRY_POTTER, autor, editora, FANTASIA, LocalDate.of(1997, 6, 26), "");
 
         when(livroService.findById(1L)).thenReturn(livro);
 
-        mockMvc.perform(get("/api/livros/1"))
+        mockMvc.perform(get(API_LIVRO_URL))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.livroId").value(1L))
-                .andExpect(jsonPath("$.titulo").value("Harry Potter"));
+                .andExpect(jsonPath(LIVRO_ID).value(1L))
+                .andExpect(jsonPath(TITULO).value(HARRY_POTTER));
     }
 
     @Test
     void testCreate() throws Exception {
-        LivroRequestDto requestDto = new LivroRequestDto("Harry Potter", 1L, 1L, "Fantasia", LocalDate.of(1997, 6, 26));
-        AutorResponseDto autor = new AutorResponseDto(1L, "J.K. Rowling");
-        EditoraResponseDto editora = new EditoraResponseDto(1L, "Rocco");
-        LivroResponseDto responseDto = new LivroResponseDto(1L, "Harry Potter", autor, editora, "Fantasia", LocalDate.of(1997, 6, 26));
+        LivroRequestDto requestDto = new LivroRequestDto(HARRY_POTTER, 1L, 1L, FANTASIA, LocalDate.of(1997, 6, 26), "");
+        AutorResponseDto autor = new AutorResponseDto(1L, J_K_ROWLING);
+        EditoraResponseDto editora = new EditoraResponseDto(1L, ROCCO);
+        LivroResponseDto responseDto = new LivroResponseDto(1L, HARRY_POTTER, autor, editora, FANTASIA, LocalDate.of(1997, 6, 26), "");
 
         when(livroService.create(any(LivroRequestDto.class))).thenReturn(responseDto);
 
@@ -81,30 +89,30 @@ class LivroControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(requestDto)))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.livroId").value(1L))
-                .andExpect(jsonPath("$.titulo").value("Harry Potter"));
+                .andExpect(jsonPath(LIVRO_ID).value(1L))
+                .andExpect(jsonPath(TITULO).value(HARRY_POTTER));
     }
 
     @Test
     void testUpdate() throws Exception {
-        LivroRequestDto requestDto = new LivroRequestDto("Harry Potter Updated", 1L, 1L, "Fantasia Updated", LocalDate.of(1997, 6, 26));
-        AutorResponseDto autor = new AutorResponseDto(1L, "J.K. Rowling");
-        EditoraResponseDto editora = new EditoraResponseDto(1L, "Rocco");
-        LivroResponseDto responseDto = new LivroResponseDto(1L, "Harry Potter Updated", autor, editora, "Fantasia Updated", LocalDate.of(1997, 6, 26));
+        LivroRequestDto requestDto = new LivroRequestDto(HARRY_POTTER_UPDATED, 1L, 1L, "Fantasia Updated", LocalDate.of(1997, 6, 26), "");
+        AutorResponseDto autor = new AutorResponseDto(1L, J_K_ROWLING);
+        EditoraResponseDto editora = new EditoraResponseDto(1L, ROCCO);
+        LivroResponseDto responseDto = new LivroResponseDto(1L, HARRY_POTTER_UPDATED, autor, editora, "Fantasia Updated", LocalDate.of(1997, 6, 26), "");
 
         when(livroService.update(anyLong(), any(LivroRequestDto.class))).thenReturn(responseDto);
 
-        mockMvc.perform(put("/api/livros/1")
+        mockMvc.perform(put(API_LIVRO_URL)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(requestDto)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.livroId").value(1L))
-                .andExpect(jsonPath("$.titulo").value("Harry Potter Updated"));
+                .andExpect(jsonPath(LIVRO_ID).value(1L))
+                .andExpect(jsonPath(TITULO).value(HARRY_POTTER_UPDATED));
     }
 
     @Test
     void testDelete() throws Exception {
-        mockMvc.perform(delete("/api/livros/1"))
+        mockMvc.perform(delete(API_LIVRO_URL))
                 .andExpect(status().isNoContent());
     }
 }

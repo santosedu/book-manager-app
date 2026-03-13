@@ -44,6 +44,7 @@ public class LivroService {
         livro.setEditora(editora);
         livro.setDescricao(dto.descricao());
         livro.setAnoLancamento(dto.anoLancamento());
+        livro.setUrlImagem(dto.urlImagem());
 
         livro = livroRepository.save(livro);
 
@@ -78,6 +79,7 @@ public class LivroService {
         livro.setEditora(editora);
         livro.setDescricao(dto.descricao());
         livro.setAnoLancamento(dto.anoLancamento());
+        livro.setUrlImagem(dto.urlImagem());
 
         livro = livroRepository.save(livro);
 
@@ -99,7 +101,8 @@ public class LivroService {
                 autorDto,
                 editoraDto,
                 livro.getDescricao(),
-                livro.getAnoLancamento()
+                livro.getAnoLancamento(),
+                livro.getUrlImagem()
         );
     }
 }

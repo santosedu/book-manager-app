@@ -28,6 +28,10 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class LivroServiceTest {
 
+    public static final String HARRY_POTTER = "Harry Potter";
+    public static final String FANTASIA = "Fantasia";
+    public static final String ROCCO = "Rocco";
+    public static final String J_K_ROWLING = "J.K. Rowling";
     @Mock
     private LivroRepository livroRepository;
 
@@ -42,22 +46,22 @@ class LivroServiceTest {
 
     @Test
     void testCreate() {
-        LivroRequestDto dto = new LivroRequestDto("Harry Potter", 1L, 1L, "Fantasia", LocalDate.of(1997, 6, 26));
+        LivroRequestDto dto = new LivroRequestDto(HARRY_POTTER, 1L, 1L, FANTASIA, LocalDate.of(1997, 6, 26), "");
         
         Autor autor = new Autor();
         autor.setAutorId(1L);
-        autor.setNome("J.K. Rowling");
+        autor.setNome(J_K_ROWLING);
 
         Editora editora = new Editora();
         editora.setEditoraId(1L);
-        editora.setNome("Rocco");
+        editora.setNome(ROCCO);
 
         Livro livro = new Livro();
         livro.setLivroId(1L);
-        livro.setTitulo("Harry Potter");
+        livro.setTitulo(HARRY_POTTER);
         livro.setAutor(autor);
         livro.setEditora(editora);
-        livro.setDescricao("Fantasia");
+        livro.setDescricao(FANTASIA);
         livro.setAnoLancamento(LocalDate.of(1997, 6, 26));
 
         when(autorRepository.findById(1L)).thenReturn(Optional.of(autor));
@@ -68,8 +72,8 @@ class LivroServiceTest {
 
         assertNotNull(result);
         assertEquals(1L, result.livroId());
-        assertEquals("Harry Potter", result.titulo());
-        assertEquals("Fantasia", result.descricao());
+        assertEquals(HARRY_POTTER, result.titulo());
+        assertEquals(FANTASIA, result.descricao());
         assertEquals(LocalDate.of(1997, 6, 26), result.anoLancamento());
         verify(autorRepository, times(1)).findById(1L);
         verify(editoraRepository, times(1)).findById(1L);
@@ -78,7 +82,7 @@ class LivroServiceTest {
 
     @Test
     void testCreateAutorNotFound() {
-        LivroRequestDto dto = new LivroRequestDto("Harry Potter", 1L, 1L, "Fantasia", LocalDate.of(1997, 6, 26));
+        LivroRequestDto dto = new LivroRequestDto(HARRY_POTTER, 1L, 1L, FANTASIA, LocalDate.of(1997, 6, 26), "");
 
         when(autorRepository.findById(1L)).thenReturn(Optional.empty());
 
@@ -88,11 +92,11 @@ class LivroServiceTest {
 
     @Test
     void testCreateEditoraNotFound() {
-        LivroRequestDto dto = new LivroRequestDto("Harry Potter", 1L, 1L, "Fantasia", LocalDate.of(1997, 6, 26));
+        LivroRequestDto dto = new LivroRequestDto(HARRY_POTTER, 1L, 1L, FANTASIA, LocalDate.of(1997, 6, 26), "");
         
         Autor autor = new Autor();
         autor.setAutorId(1L);
-        autor.setNome("J.K. Rowling");
+        autor.setNome(J_K_ROWLING);
 
         when(autorRepository.findById(1L)).thenReturn(Optional.of(autor));
         when(editoraRepository.findById(1L)).thenReturn(Optional.empty());
@@ -106,18 +110,18 @@ class LivroServiceTest {
     void testFindAll() {
         Autor autor = new Autor();
         autor.setAutorId(1L);
-        autor.setNome("J.K. Rowling");
+        autor.setNome(J_K_ROWLING);
 
         Editora editora = new Editora();
         editora.setEditoraId(1L);
-        editora.setNome("Rocco");
+        editora.setNome(ROCCO);
 
         Livro livro1 = new Livro();
         livro1.setLivroId(1L);
-        livro1.setTitulo("Harry Potter");
+        livro1.setTitulo(HARRY_POTTER);
         livro1.setAutor(autor);
         livro1.setEditora(editora);
-        livro1.setDescricao("Fantasia");
+        livro1.setDescricao(FANTASIA);
         livro1.setAnoLancamento(LocalDate.of(1997, 6, 26));
 
         Livro livro2 = new Livro();
@@ -125,7 +129,7 @@ class LivroServiceTest {
         livro2.setTitulo("Senhor dos Anéis");
         livro2.setAutor(autor);
         livro2.setEditora(editora);
-        livro2.setDescricao("Fantasia");
+        livro2.setDescricao(FANTASIA);
         livro2.setAnoLancamento(LocalDate.of(1954, 7, 29));
 
         when(livroRepository.findAll()).thenReturn(Arrays.asList(livro1, livro2));
@@ -133,7 +137,7 @@ class LivroServiceTest {
         List<LivroResponseDto> result = livroService.findAll();
 
         assertEquals(2, result.size());
-        assertEquals("Harry Potter", result.get(0).titulo());
+        assertEquals(HARRY_POTTER, result.get(0).titulo());
         assertEquals("Senhor dos Anéis", result.get(1).titulo());
         verify(livroRepository, times(1)).findAll();
     }
@@ -142,18 +146,18 @@ class LivroServiceTest {
     void testFindById() {
         Autor autor = new Autor();
         autor.setAutorId(1L);
-        autor.setNome("J.K. Rowling");
+        autor.setNome(J_K_ROWLING);
 
         Editora editora = new Editora();
         editora.setEditoraId(1L);
-        editora.setNome("Rocco");
+        editora.setNome(ROCCO);
 
         Livro livro = new Livro();
         livro.setLivroId(1L);
-        livro.setTitulo("Harry Potter");
+        livro.setTitulo(HARRY_POTTER);
         livro.setAutor(autor);
         livro.setEditora(editora);
-        livro.setDescricao("Fantasia");
+        livro.setDescricao(FANTASIA);
         livro.setAnoLancamento(LocalDate.of(1997, 6, 26));
 
         when(livroRepository.findById(1L)).thenReturn(Optional.of(livro));
@@ -162,7 +166,7 @@ class LivroServiceTest {
 
         assertNotNull(result);
         assertEquals(1L, result.livroId());
-        assertEquals("Harry Potter", result.titulo());
+        assertEquals(HARRY_POTTER, result.titulo());
         verify(livroRepository, times(1)).findById(1L);
     }
 
@@ -176,22 +180,22 @@ class LivroServiceTest {
 
     @Test
     void testUpdate() {
-        LivroRequestDto dto = new LivroRequestDto("Harry Potter Updated", 1L, 1L, "Fantasia Updated", LocalDate.of(1997, 6, 26));
+        LivroRequestDto dto = new LivroRequestDto("Harry Potter Updated", 1L, 1L, "Fantasia Updated", LocalDate.of(1997, 6, 26), "");
         
         Autor autor = new Autor();
         autor.setAutorId(1L);
-        autor.setNome("J.K. Rowling");
+        autor.setNome(J_K_ROWLING);
 
         Editora editora = new Editora();
         editora.setEditoraId(1L);
-        editora.setNome("Rocco");
+        editora.setNome(ROCCO);
 
         Livro livro = new Livro();
         livro.setLivroId(1L);
-        livro.setTitulo("Harry Potter");
+        livro.setTitulo(HARRY_POTTER);
         livro.setAutor(autor);
         livro.setEditora(editora);
-        livro.setDescricao("Fantasia");
+        livro.setDescricao(FANTASIA);
         livro.setAnoLancamento(LocalDate.of(1997, 6, 26));
 
         when(livroRepository.findById(1L)).thenReturn(Optional.of(livro));
@@ -213,18 +217,18 @@ class LivroServiceTest {
     void testDelete() {
         Autor autor = new Autor();
         autor.setAutorId(1L);
-        autor.setNome("J.K. Rowling");
+        autor.setNome(J_K_ROWLING);
 
         Editora editora = new Editora();
         editora.setEditoraId(1L);
-        editora.setNome("Rocco");
+        editora.setNome(ROCCO);
 
         Livro livro = new Livro();
         livro.setLivroId(1L);
-        livro.setTitulo("Harry Potter");
+        livro.setTitulo(HARRY_POTTER);
         livro.setAutor(autor);
         livro.setEditora(editora);
-        livro.setDescricao("Fantasia");
+        livro.setDescricao(FANTASIA);
         livro.setAnoLancamento(LocalDate.of(1997, 6, 26));
 
         when(livroRepository.findById(1L)).thenReturn(Optional.of(livro));

@@ -8,5 +8,6 @@ public record LivroResponseDto(Long livroId,
                                AutorResponseDto autor,
                                EditoraResponseDto editora,
                                String descricao,
-                               LocalDate anoLancamento) implements Serializable {
+                               LocalDate anoLancamento,
+                               String urlImagem) implements Serializable {
 }

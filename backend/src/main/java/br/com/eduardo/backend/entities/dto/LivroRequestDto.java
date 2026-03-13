@@ -10,5 +10,6 @@ public record LivroRequestDto(String titulo,
                                @NotNull Long autorId,
                                @NotNull Long editoraId,
                                @NotBlank String descricao,
-                               @NotNull LocalDate anoLancamento) implements Serializable {
+                               @NotNull LocalDate anoLancamento,
+                               String urlImagem) implements Serializable {
 }

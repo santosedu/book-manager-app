@@ -18,6 +18,8 @@ public class Livro {
 
     private String descricao;
     private LocalDate anoLancamento;
+    @Column(columnDefinition = "TEXT")
+    private String urlImagem;
 
     @ManyToOne
     @JoinColumn(name = "editora_id")
@@ -69,5 +71,13 @@ public class Livro {
 
     public void setAnoLancamento(LocalDate anoLancamento) {
         this.anoLancamento = anoLancamento;
+    }
+
+    public String getUrlImagem() {
+        return urlImagem;
+    }
+
+    public void setUrlImagem(String urlImagem) {
+        this.urlImagem = urlImagem;
     }
 }
