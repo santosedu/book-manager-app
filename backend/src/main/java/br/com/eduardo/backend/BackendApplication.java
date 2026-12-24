@@ -6,6 +6,8 @@ import br.com.eduardo.backend.entities.Livro;
 import br.com.eduardo.backend.repositories.AutorRepository;
 import br.com.eduardo.backend.repositories.EditoraRepository;
 import br.com.eduardo.backend.repositories.LivroRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -13,6 +15,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.time.LocalDate;
 import java.util.Arrays;
+
 
 @SpringBootApplication
 public class BackendApplication implements CommandLineRunner {

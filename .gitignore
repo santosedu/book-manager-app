@@ -175,3 +175,10 @@ $RECYCLE.BIN/
 .fuse_hidden*
 .directory
 .Trash-*
+
+# =========================
+# MARKDOWN / ARTIFACTS
+# =========================
+*.md
+!README.md
+
